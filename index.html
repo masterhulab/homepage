@@ -1,0 +1,229 @@
+<!-- =========================================================
+ * MasterHu Homepage
+ * Author: MasterHu
+ * Website: https://masterhu.com.cn
+ * License: CC BY-NC 4.0
+ * ========================================================= -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+  <!-- Primary Meta Tags -->
+  <!-- [CUSTOMIZE]: SEO metadata stays static on purpose — social crawlers
+       do not execute JS, so og/twitter/jsonLd must be in the HTML.
+       Rendered content is configured in static/js/config.js instead. -->
+  <title>MasterHu | 个人主页</title>
+  <meta name="description" content="MasterHu 的个人主页 - 记录、分享、成长。让每一次技术探索和生活感悟都有迹可循。">
+  <meta name="keywords" content="masterhu,开发者,masterhu主页,masterhu homepage,个人主页,技术博客,开源项目,前端开发,后端开发,嵌入式开发">
+  <meta name="author" content="MasterHu">
+  <meta name="generator" content="MasterHu Homepage Template v0.1.0">
+  <meta name="theme-color" content="#1c1c1e">
+  <meta name="robots" content="index,follow">
+
+  <!-- Preload Critical Resources -->
+  <link rel="preload" as="image" href="./static/img/avatar.gif">
+  <!-- Background preload links are injected below from SITE_CONFIG.background -->
+  <link rel="preload" href="./static/fonts/Pacifico-Regular.ttf" as="font" type="font/ttf" crossorigin>
+
+
+  <!-- Favicon -->
+  <link rel="icon" href="./static/img/favicon.ico">
+
+  <!-- Site Config: single content source, edit static/js/config.js -->
+  <script src="./static/js/config.js"></script>
+
+  <!-- Without JS nothing renders: drop the overlay and reveal the body hint -->
+  <noscript>
+    <style>
+      .mh-loading { display: none !important; }
+      .mh-noscript { display: flex !important; }
+    </style>
+  </noscript>
+
+  <!-- Inline Boot: Apply Background Preloads & Saved Theme (FOUC Prevention) -->
+  <script>
+    (function () {
+      var cfg = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG) ? SITE_CONFIG : {};
+      var root = document.documentElement;
+      var bg = cfg.background || {};
+      function resolveBg(src) {
+        try { return new URL(src, document.baseURI).href; } catch (e) { return src; }
+      }
+      function addPreload(href, media) {
+        var link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.href = href;
+        if (media) link.media = media;
+        document.head.appendChild(link);
+      }
+      if (bg.pc) {
+        var pcUrl = resolveBg(bg.pc);
+        root.style.setProperty("--bg-image-pc", 'url("' + pcUrl + '")');
+        addPreload(pcUrl, "(min-width: 801px)");
+      }
+      if (bg.mobile) {
+        var wapUrl = resolveBg(bg.mobile);
+        root.style.setProperty("--bg-image-wap", 'url("' + wapUrl + '")');
+        addPreload(wapUrl, "(max-width: 800px)");
+      }
+      try {
+        var rawThemes = Array.isArray(cfg.themes) ? cfg.themes : [];
+        var themes = [];
+        for (var i = 0; i < rawThemes.length; i++) {
+          if (rawThemes[i] && rawThemes[i].id && rawThemes[i].enabled !== false) {
+            themes.push(rawThemes[i]);
+          }
+        }
+        if (!themes.length) return;
+        var savedId = localStorage.getItem("MH_THEME");
+        var chosen = null;
+        if (savedId) {
+          for (var j = 0; j < themes.length; j++) {
+            if (themes[j].id === savedId) { chosen = themes[j].id; break; }
+          }
+        }
+        if (!chosen) {
+          var legacy = parseInt(localStorage.getItem("MH_THEME_INDEX"), 10);
+          if (isFinite(legacy)) {
+            var n = themes.length;
+            chosen = themes[((legacy % n) + n) % n].id;
+          }
+        }
+        if (!chosen && cfg.layout && cfg.layout.defaultTheme) {
+          for (var k = 0; k < themes.length; k++) {
+            if (themes[k].id === cfg.layout.defaultTheme) { chosen = themes[k].id; break; }
+          }
+        }
+        root.classList.add(chosen || themes[0].id);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./static/css/style.css?v=0.1.0">
+  <link rel="stylesheet" href="./static/css/theme.css?v=0.1.0">
+</head>
+
+<body>
+  <noscript>
+    <div class="mh-noscript" role="alert">
+      <div class="mh-noscript-card">
+        <span class="mh-noscript-icon">🛰️</span>
+        <p>本站内容由 JavaScript 渲染，请在浏览器设置中启用后刷新。</p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Loading Screen -->
+  <div class="mh-loading" role="status" aria-label="页面加载中">
+    <div class="mh-loading-spinner">
+      <div class="mh-loading-ring"></div>
+    </div>
+    <span class="mh-loading-text" id="loading-brand"></span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="mh-nav">
+    <div class="nav-container">
+      <span class="gradient-text" id="nav-brand"></span>
+      <!-- Nav links and the theme toggle are rendered from SITE_CONFIG.nav -->
+      <ul class="nav-links" id="nav-links"></ul>
+      <button type="button" class="nav-burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">
+        <span class="line1" aria-hidden="true"></span>
+        <span class="line2" aria-hidden="true"></span>
+        <span class="line3" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Background Filter Overlay -->
+  <div class="mh-bg-filter" aria-hidden="true"></div>
+
+  <!-- Main Layout -->
+  <main class="mh-layout">
+    <!-- Left Sidebar -->
+    <aside class="mh-sidebar">
+      <div class="mh-avatar" id="sidebar-avatar"></div>
+      <div class="mh-sidebar-section mh-bio" id="sidebar-bio"></div>
+      <div class="mh-sidebar-section mh-tags" id="sidebar-tags"></div>
+      <dl class="mh-sidebar-section mh-status" id="status-card">
+        <div class="mh-status-item mh-status-item--uptime" id="status-uptime-row">
+          <dt class="mh-status-title" id="status-uptime-label">⏳ 运行时间</dt>
+          <dd class="mh-status-text mh-status-text--uptime" id="run-time">加载中…</dd>
+        </div>
+        <div class="mh-status-item" id="status-pv-row">
+          <dt class="mh-status-title" id="status-site-pv-label">👀 总访问量</dt>
+          <dd class="mh-status-text">
+            <span id="mh_site_pv"><i class="mh-inline-loading">加载中…</i></span>
+          </dd>
+        </div>
+        <div class="mh-status-item" id="status-uv-row">
+          <dt class="mh-status-title" id="status-site-uv-label">👤 总访客数</dt>
+          <dd class="mh-status-text">
+            <span id="mh_site_uv"><i class="mh-inline-loading">加载中…</i></span>
+          </dd>
+        </div>
+
+        <div class="mh-status-item" id="status-heat-row">
+          <dt class="mh-status-title" id="status-page-pv-label">🔥 访问热度</dt>
+          <dd class="mh-status-text">
+            <span id="mh_page_pv"><i class="mh-inline-loading">加载中…</i></span>
+          </dd>
+        </div>
+      </dl>
+      <div class="mh-sidebar-section mh-timeline" id="timeline-card">
+        <ul class="mh-timeline-list" id="sidebar-timeline"></ul>
+      </div>
+    </aside>
+    <div class="mh-content">
+      <header class="hero-section">
+        <div class="avatar-mobile" id="hero-avatar"></div>
+
+        <div class="hero-intro">
+          <h1 class="hero-greeting" id="hero-greeting"></h1>
+          <div class="hero-motto" id="hero-motto" aria-hidden="true"></div>
+          <span class="sr-only" id="hero-motto-alt"></span>
+        </div>
+
+        <!-- Social action buttons come from SITE_CONFIG.hero.social -->
+        <div class="hero-actions" id="hero-actions"></div>
+
+      </header>
+
+      <section class="mh-sections">
+        <div class="mh-sections-title">
+          <svg class="icon" aria-hidden="true">
+            <use href="./static/svg/icons.svg#icon-layout"></use>
+          </svg><h2 id="site-section-title"></h2>
+        </div>
+        <div class="mh-site-grid" id="site-grid"></div>
+
+        <div class="mh-sections-title">
+          <svg class="icon" aria-hidden="true">
+            <use href="./static/svg/icons.svg#icon-layout"></use>
+          </svg><h2 id="project-section-title"></h2>
+        </div>
+        <div class="mh-project-grid" id="project-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Copyright &copy; <time id="footer-year" datetime="2026">2026</time> By <a id="footer-link"><span id="footer-signature"></span></a>. <span id="footer-rights"></span></p>
+  </footer>
+
+      </div>
+      <img class="modal-img" src="data:," alt="赞赏二维码" width="1200" height="716" />
+    </div>
+  </div>
+
+  <script src="./static/js/script.js?v=0.1.0" defer></script>
+</body>
+</html>
