@@ -21,6 +21,7 @@
   /* --- Backgrounds --- */
   /* Default desktop and mobile wallpapers (overridable via SITE_CONFIG.background) */
   --bg-image-pc: url(../img/background.webp);
+  --bg-image-wap: url(../img/background-wap.webp);
   --main-bg-color: var(--bg-image-pc);
   /* Gradient used for text or accents */
   --gradient: linear-gradient(120deg, #e08cff, #ff6b5b 35%, #5ce1ff 70%);
@@ -105,4 +106,16 @@
 .theme-clear {
   /* Inherits default values from :root */
   --theme-color: #1c1c1e;
+}
+
+/* ==================================================
+   Mobile Background Overrides
+   Only themes using the default background image;
+   gradient/solid themes (sky, white, dark) are excluded.
+================================================== */
+@media (max-width: 800px) {
+  html,
+  .theme-clear {
+    --main-bg-color: var(--bg-image-wap);
+  }
 }

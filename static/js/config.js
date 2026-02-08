@@ -34,7 +34,8 @@ var SITE_CONFIG = {
   /* ---- Background wallpapers (mode reserved for future seasonal/auto rules) ---- */
   background: {
     mode: "manual",
-    pc: "./static/img/background.webp"
+    pc: "./static/img/background.webp",
+    mobile: "./static/img/background-wap.webp"
   },
 
   /* ---- Layout & module visibility ---- */
