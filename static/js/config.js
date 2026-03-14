@@ -46,7 +46,9 @@ var SITE_CONFIG = {
       sidebar: true,
       uptime: true,
       analytics: true,
-      timeline: true
+      timeline: true,
+      snake: true,
+      skills: true
     }
   },
 
@@ -179,6 +181,12 @@ var SITE_CONFIG = {
     }
   },
 
+  /* ---- Skills banner (self-hosted SVGs; swap the files to change) ---- */
+  skills: {
+    title: "skills",
+    pc: { src: "./static/svg/skills-pc.svg", alt: "Technical Skills Icons", width: 892, height: 104 },
+    mobile: { src: "./static/svg/skills-wap.svg", alt: "Technical Skills Icons", width: 442, height: 217 }
+  },
 
 
   /* ---- Theme switcher (each item binds a CSS class id in theme.css) ---- */
@@ -198,6 +206,11 @@ var SITE_CONFIG = {
   /* Shown while birthTime is still in the future. */
   birthPendingText: "站点筹备中...",
 
+  /* ---- GitHub contribution snake, one variant per background tone ---- */
+  snake: {
+    light: "./static/svg/snake-Light.svg",
+    dark: "./static/svg/snake-Dark.svg"
+  },
 
 
   /* ---- Optional third-party widgets (injected after DOMContentLoaded) ---- */
