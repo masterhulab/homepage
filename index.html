@@ -231,6 +231,17 @@
     <p>Copyright &copy; <time id="footer-year" datetime="2026">2026</time> By <a id="footer-link"><span id="footer-signature"></span></a>. <span id="footer-rights"></span></p>
   </footer>
 
+  <!-- Modal for Images -->
+  <div class="mh-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="赞赏支持">
+    <div class="modal-main">
+      <button class="modal-close" aria-label="关闭" type="button">×</button>
+      <div class="modal-stack">
+        <div class="modal-hint" id="reward-hint">⟵ 左右滑动切换 ⟶</div>
+        <div class="modal-stack-inner" id="reward-stack">
+          <button type="button" class="modal-arrow modal-arrow-left" aria-label="上一张">‹</button>
+          <!-- Reward QR images are rendered from SITE_CONFIG.reward -->
+          <button type="button" class="modal-arrow modal-arrow-right" aria-label="下一张">›</button>
+        </div>
       </div>
       <img class="modal-img" src="data:," alt="赞赏二维码" width="1200" height="716" />
     </div>

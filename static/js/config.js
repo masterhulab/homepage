@@ -81,6 +81,14 @@ var SITE_CONFIG = {
         tip: "Mail",
         url: "mailto:i@masterhu.com.cn",
         enabled: true
+      },
+      {
+        icon: "icon-sponsor",
+        label: "赞赏支持",
+        tip: "赞助",
+        sponsor: true,
+        image: "./static/img/reward.webp",
+        enabled: true
       }
     ]
   },
@@ -188,6 +196,14 @@ var SITE_CONFIG = {
     mobile: { src: "./static/svg/skills-wap.svg", alt: "Technical Skills Icons", width: 442, height: 217 }
   },
 
+  /* ---- Reward modal copy & mobile QR images ---- */
+  reward: {
+    hint: "⟵ 左右滑动切换 ⟶",
+    images: [
+      { src: "./static/img/alipay.webp", alt: "Alipay QR Code", enabled: true },
+      { src: "./static/img/wechat.webp", alt: "WeChat QR Code", enabled: true }
+    ]
+  },
 
   /* ---- Theme switcher (each item binds a CSS class id in theme.css) ---- */
   themes: [
