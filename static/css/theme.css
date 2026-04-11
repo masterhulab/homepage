@@ -108,6 +108,56 @@
   --theme-color: #1c1c1e;
 }
 
+/* --- Dim Theme --- */
+.theme-dim {
+  --theme-color: #1c1c1e;
+  --primary-text-color: #eeeeee;
+  --accent-color: #747bff;
+
+  --card-bg-color: rgba(0, 0, 0, 0.4);
+  --card-hover-color: rgba(0, 0, 0, 0.56);
+  --secondary-text-color: #ffffff;
+  --tag-bg-color: rgba(255, 255, 255, 0.1);
+
+  --card-filter: 20px;
+  --back-filter-color: rgba(0, 0, 0, 0.3);
+
+  --nav-bg-color: rgba(0, 0, 0, 0.4);
+  --nav-bg-color-scrolled: rgba(0, 0, 0, 0.55);
+  --nav-border-color: rgba(255, 255, 255, 0.08);
+
+  --timeline-line-color: rgba(255, 255, 255, 0.30);
+
+  --modal-bg-color: rgba(0, 0, 0, 0.65);
+  --modal-main-bg: rgba(28, 28, 30, 0.95); /* iOS System Gray 6 */
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --modern-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* --- Blur Theme --- */
+.theme-blur {
+  --theme-color: #1c1c1e;
+  --primary-text-color: #eeeeee;
+  --accent-color: #a0a0ff;
+
+  --card-bg-color: rgba(0, 0, 0, 0.22);
+  --card-hover-color: rgba(0, 0, 0, 0.36);
+  --secondary-text-color: #ffffff;
+
+  --back-filter: 19px;
+  --back-filter-color: rgba(0, 0, 0, 0.19);
+
+  --nav-bg-color: rgba(0, 0, 0, 0.2);
+  --nav-bg-color-scrolled: rgba(0, 0, 0, 0.38);
+  --nav-border-color: rgba(255, 255, 255, 0.1);
+
+  --timeline-line-color: rgba(255, 255, 255, 0.35);
+
+  --modal-bg-color: rgba(0, 0, 0, 0.65);
+  --modal-main-bg: rgba(10, 10, 10, 0.98);
+}
+
 /* ==================================================
    Mobile Background Overrides
    Only themes using the default background image;
@@ -115,7 +165,9 @@
 ================================================== */
 @media (max-width: 800px) {
   html,
-  .theme-clear {
+  .theme-clear,
+  .theme-dim,
+  .theme-blur {
     --main-bg-color: var(--bg-image-wap);
   }
 }

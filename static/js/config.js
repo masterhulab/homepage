@@ -207,7 +207,9 @@ var SITE_CONFIG = {
 
   /* ---- Theme switcher (each item binds a CSS class id in theme.css) ---- */
   themes: [
-    { id: "theme-clear", name: "清晰原图", icon: "🖼️", enabled: true }
+    { id: "theme-clear", name: "清晰原图", icon: "🖼️", enabled: true },
+    { id: "theme-dim", name: "暗淡原图", icon: "🌗", enabled: true },
+    { id: "theme-blur", name: "背景模糊", icon: "🌫️", enabled: true }
   ],
 
   /* ---- Hero motto (typewriter) ---- */
