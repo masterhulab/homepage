@@ -102,6 +102,10 @@
   --z-index-loading: 999999;
 }
 
+/* ==================================================
+   Theme Definitions
+=================================================== */
+
 /* --- Clear Theme (Default) --- */
 .theme-clear {
   /* Inherits default values from :root */
@@ -135,6 +139,39 @@
   --modern-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
+/* --- Fresh Theme --- */
+.theme-fresh {
+  --theme-color: #eef2f7;
+  --main-bg-color: linear-gradient(160deg, #eef2f7 0%, #e7edfa 100%);
+  --primary-text-color: #000000;
+  --accent-color: #667eea;
+
+  --card-bg-color: rgba(249, 250, 251, 0.42);
+  --card-hover-color: rgba(244, 245, 246, 0.8);
+  --card-title-color: #000000;
+  --secondary-text-color: #494949;
+
+  --footer-text-color: #333333;
+  --tag-bg-color: #c7e1fa;
+  --icon-fill-color: #000000;
+
+  --nav-bg-color: rgba(255, 255, 255, 0.6);
+  --nav-bg-color-scrolled: rgba(255, 255, 255, 0.8);
+  --nav-border-color: rgba(0, 0, 0, 0.05);
+  --nav-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+
+  --timeline-line-color: rgba(0, 0, 0, 0.25);
+  --timeline-dot-color: #333333;
+  --avatar-border-color: rgba(0, 0, 0, 0.15);
+  --motto-color: #000000;
+
+  --modal-bg-color: rgba(0, 0, 0, 0.25);
+  --modal-main-bg: rgba(255, 255, 255, 0.96);
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --modern-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
 /* --- Blur Theme --- */
 .theme-blur {
   --theme-color: #1c1c1e;
@@ -156,6 +193,113 @@
 
   --modal-bg-color: rgba(0, 0, 0, 0.65);
   --modal-main-bg: rgba(10, 10, 10, 0.98);
+}
+
+/* --- Sky Theme --- */
+.theme-sky {
+  --theme-color: #a2d1ff;
+  --main-bg-color: linear-gradient(135deg, #a2d1ff 0%, #e8f4ff 100%);
+  --primary-text-color: #000000;
+  --accent-color: #4a90e2;
+
+  --card-bg-color: rgba(249, 250, 251, 0.5);
+  --card-hover-color: rgba(244, 245, 246, 0.8);
+  --card-title-color: #000000;
+  --secondary-text-color: #494949;
+
+  --footer-text-color: #222222;
+  --tag-bg-color: rgba(162, 209, 255, 0.3);
+  --icon-fill-color: #000000;
+
+  --nav-bg-color: rgba(255, 255, 255, 0.5);
+  --nav-bg-color-scrolled: rgba(255, 255, 255, 0.72);
+  --nav-border-color: rgba(255, 255, 255, 0.6);
+  --nav-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+  --timeline-line-color: rgba(74, 144, 226, 0.3);
+  --timeline-dot-color: #4a90e2;
+  --avatar-border-color: rgba(0, 0, 0, 0.1);
+  --motto-color: #000000;
+
+  --modal-bg-color: rgba(0, 0, 0, 0.25);
+  --modal-main-bg: rgba(255, 255, 255, 0.96);
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --modern-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* --- White Theme --- */
+.theme-white {
+  --theme-color: #f2f2f7;
+  --main-bg-color: #f2f2f7; /* System Gray 6 (Light) */
+  --primary-text-color: #000000;
+  --accent-color: #007aff; /* System Blue */
+
+  --card-bg-color: rgba(255, 255, 255, 0.7);
+  --card-hover-color: rgba(255, 255, 255, 0.9);
+  --card-title-color: #000000;
+  --secondary-text-color: #3c3c43; /* System Label Color */
+
+  --footer-text-color: #8e8e93;
+  --tag-bg-color: rgba(0, 0, 0, 0.05);
+  --icon-fill-color: #000000;
+
+  --nav-bg-color: rgba(255, 255, 255, 0.8);
+  --nav-bg-color-scrolled: rgba(255, 255, 255, 0.95);
+  --nav-border-color: rgba(0, 0, 0, 0.05);
+  --nav-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+  --timeline-line-color: #c6c6c8;
+  --timeline-dot-color: #333333;
+  --avatar-border-color: rgba(0, 0, 0, 0.1);
+  --motto-color: #000000;
+
+  --modal-bg-color: rgba(0, 0, 0, 0.2);
+  --modal-main-bg: rgba(255, 255, 255, 0.95);
+
+  --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+  --modern-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Dark Theme --- */
+.theme-dark {
+  --theme-color: #000000;
+  --main-bg-color: #000000;
+  --primary-text-color: #ffffff;
+  --accent-color: #0a84ff; /* System Dark Blue */
+
+  --card-bg-color: rgba(28, 28, 30, 0.6); /* System Gray 6 (Dark) */
+  --card-hover-color: rgba(44, 44, 46, 0.8);
+  --card-title-color: #ffffff;
+  --secondary-text-color: #ebebf5;
+
+  --footer-text-color: #8e8e93;
+  --tag-bg-color: rgba(255, 255, 255, 0.1);
+  --icon-fill-color: #ffffff;
+
+  --nav-bg-color: rgba(28, 28, 30, 0.6);
+  --nav-bg-color-scrolled: rgba(28, 28, 30, 0.78);
+  --nav-border-color: rgba(255, 255, 255, 0.1);
+  --nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+
+  --timeline-line-color: rgba(255, 255, 255, 0.35);
+
+  --modal-bg-color: rgba(0, 0, 0, 0.75);
+  --modal-main-bg: rgba(28, 28, 30, 0.95);
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --modern-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================================================
+   Theme Specific Overrides
+=================================================== */
+
+/* Remove backdrop filter for White Theme */
+.theme-white .mh-bg-filter {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: transparent;
 }
 
 /* ==================================================

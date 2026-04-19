@@ -209,7 +209,11 @@ var SITE_CONFIG = {
   themes: [
     { id: "theme-clear", name: "清晰原图", icon: "🖼️", enabled: true },
     { id: "theme-dim", name: "暗淡原图", icon: "🌗", enabled: true },
-    { id: "theme-blur", name: "背景模糊", icon: "🌫️", enabled: true }
+    { id: "theme-fresh", name: "清新卡片", icon: "🍃", enabled: true },
+    { id: "theme-blur", name: "背景模糊", icon: "🌫️", enabled: true },
+    { id: "theme-sky", name: "蔚蓝天际", icon: "🌊", enabled: true },
+    { id: "theme-white", name: "简约纯白", icon: "⚪", enabled: true },
+    { id: "theme-dark", name: "星河夜幕", icon: "🔮", enabled: true }
   ],
 
   /* ---- Hero motto (typewriter) ---- */
