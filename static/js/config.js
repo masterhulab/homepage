@@ -234,6 +234,13 @@ var SITE_CONFIG = {
     dark: "./static/svg/snake-Dark.svg"
   },
 
+  /* ---- 404 page copy ---- */
+  notFound: {
+    title: "404 - MasterHu",
+    heading: "页面去太空旅行了",
+    description: ["这个页面可能已经被黑洞吞噬", "或者从未在这个宇宙中存在过。"],
+    buttonText: "返回首页"
+  },
 
   /* ---- Optional third-party widgets (injected after DOMContentLoaded) ---- */
   extras: [

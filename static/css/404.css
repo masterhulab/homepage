@@ -1,0 +1,177 @@
+/* =========================================================
+ * MasterHu Homepage — 404 Page Styles
+ * Hosted under /static/css/ so relative url(../img/...)
+ * in theme.css resolves against /static/css/.
+ * ========================================================= */
+
+:root {
+  --font-family-zh: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-family-en: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --modern-radius-lg: 20px;
+  --modern-radius-sm: 10px;
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-color, #a0a0ff);
+  outline-offset: 2px;
+}
+
+.mh-bg-filter {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-negative, -1);
+  background: var(--back-filter-color, transparent);
+  backdrop-filter: blur(var(--back-filter, 0px));
+  -webkit-backdrop-filter: blur(var(--back-filter, 0px));
+  pointer-events: none;
+}
+
+body.mh-404-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--font-family-en), var(--font-family-zh);
+  color: var(--primary-text-color, #ffffff);
+  background: var(--main-bg-color);
+  background-color: var(--theme-color, #1c1c1e);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.mh-404-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 40px;
+  max-width: 420px;
+  width: 90%;
+
+  background: var(--card-bg-color);
+  border-radius: var(--modern-radius-lg);
+  border: var(--glass-border);
+  box-shadow: var(--modern-shadow);
+  backdrop-filter: blur(var(--card-filter));
+  -webkit-backdrop-filter: blur(var(--card-filter));
+
+  text-align: center;
+}
+
+.mh-404-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: url(../img/avatar.gif) center/cover no-repeat;
+  border: 3px solid var(--accent-color, #a0a0ff);
+  box-shadow: 0 0 20px rgba(160, 160, 255, 0.2);
+  animation: mh-404-float 3s ease-in-out infinite;
+}
+
+.mh-404-code {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mh-404-pulse 2s ease-in-out infinite alternate;
+}
+
+.mh-404-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-text-color);
+  margin: 0;
+}
+
+.mh-404-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--secondary-text-color);
+  margin: 0;
+}
+
+.mh-404-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 28px;
+
+  background: var(--accent-color, #a0a0ff);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--modern-radius-sm);
+  border: none;
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(160, 160, 255, 0.3);
+  transition: transform 0.3s var(--spring-bounce), box-shadow 0.3s ease;
+}
+
+.mh-404-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 16px rgba(160, 160, 255, 0.4);
+}
+
+.mh-404-btn:active {
+  transform: scale(0.97);
+}
+
+.mh-404-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+@keyframes mh-404-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes mh-404-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+@media (max-width: 800px) {
+  .mh-404-card {
+    padding: 36px 24px;
+    gap: 16px;
+  }
+  .mh-404-avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .mh-404-code {
+    font-size: 56px;
+  }
+  .mh-404-title {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-404-avatar,
+  .mh-404-code {
+    animation: none;
+  }
+  .mh-404-btn {
+    transition: none;
+  }
+}
