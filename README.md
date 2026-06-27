@@ -1,6 +1,6 @@
 # MasterHu Homepage | 个人主页模板
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.6.0-blue)
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
 ![HTML](https://img.shields.io/badge/HTML-5-orange)
 ![CSS](https://img.shields.io/badge/CSS-3-blue)
@@ -16,6 +16,7 @@
 - 🎭 **毛玻璃风格** - 半透明拟态卡片与平滑过渡动画
 - ⌨️ **交互细节** - 首页打字机效果、赞赏二维码画廊弹窗
 - ♿ **无障碍友好** - ARIA 标签、Focus Trap、键盘导航、`prefers-reduced-motion`
+- 📊 **数据统计** - 集成自定义访问统计，实时展示站点热度
 - 🧩 **数据驱动** - 页面内容全部由 `static/js/config.js` 渲染
 - 🚫 **404 趣味页** - 自定义 404 页面，跟随主题，带返回首页引导
 
