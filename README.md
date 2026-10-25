@@ -1,6 +1,6 @@
 # MasterHu Homepage | 个人主页模板
 
-![Version](https://img.shields.io/badge/version-0.9.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![CI](https://github.com/masterhulab/homepage/actions/workflows/verify.yml/badge.svg)
 
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-green)
