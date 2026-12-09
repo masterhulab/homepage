@@ -81,6 +81,7 @@ body {
   font-family: var(--font-family-en), var(--font-family-zh);
   color: var(--primary-text-color);
   background: var(--main-bg-color);
+  background-color: var(--theme-color, #1c1c1e);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -108,7 +109,8 @@ a:hover {
 
 /* Accessibility: Visible focus for keyboard users */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+[role="button"]:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
@@ -487,9 +489,8 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
 /* Background Filter Overlay */
 .mh-bg-filter {
   position: fixed;
+  inset: 0;
   z-index: var(--z-index-negative);
-  width: 100%;
-  height: 100%;
   
   background: var(--back-filter-color);
   backdrop-filter: blur(var(--back-filter));
@@ -533,6 +534,7 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   height: calc(100vh - 90px);
   padding: 0 15px;
   overflow-y: auto;
+  scrollbar-width: none;
 }
 
 .mh-sidebar::-webkit-scrollbar {
@@ -831,11 +833,13 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 10px;
   
   width: 100%;
   height: 60px;
   margin-top: 12px;
-  overflow-x: scroll;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .hero-actions::-webkit-scrollbar {
@@ -850,7 +854,6 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   
   width: 49px;
   height: 43px;
-  margin-left: 10px;
   padding: 0;
   
   background: var(--card-bg-color);
@@ -866,7 +869,8 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   transition: width 0.3s var(--modern-transition), transform 0.2s var(--modern-transition);
 }
 
-.hero-actions-item:hover {
+.hero-actions-item:hover,
+.hero-actions-item:focus-visible {
   width: 95px;
   background: var(--card-hover-color);
   transform: translateY(-2px);
@@ -891,7 +895,8 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   color: var(--primary-text-color);
 }
 
-.hero-actions-item:hover .hero-actions-item-tip {
+.hero-actions-item:hover .hero-actions-item-tip,
+.hero-actions-item:focus-visible .hero-actions-item-tip {
   display: block;
 }
 
@@ -984,14 +989,18 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
   animation: mh-fade-in-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-/* --- Narrow desktop ---
-   Four card columns need ~190px each before titles wrap; and below this width
-   the mascot's speech bubble starts covering the sidebar timeline */
-@media (max-width: 1100px) {
+/* --- Live2D gutter guard ---
+   .mh-layout is 1150px centered; below 1700px the left gutter is narrower than
+   the ~275px mascot, so #waifu would overlap the sidebar tags and timeline. */
+@media (max-width: 1700px) {
   #waifu {
     display: none !important;
   }
+}
 
+/* --- Narrow desktop ---
+   Four card columns need ~190px each before titles wrap. */
+@media (max-width: 1100px) {
   .mh-site-card,
   .mh-project-card {
     width: calc(50% - 14px);
@@ -1028,11 +1037,6 @@ a, button, .mh-site-card, .mh-project-card, .nav-theme-toggle, .hero-actions-ite
     animation: none;
     transition: none;
   }
-}
-
-/* Project cards are fewer — 2 per row fills the grid instead of leaving half empty */
-.mh-project-card {
-  width: calc(50% - 14px);
 }
 
 .mh-site-card:hover, .mh-project-card:hover {
@@ -1253,6 +1257,8 @@ footer {
 
 .modal-img {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 85vh;
   object-fit: contain;
@@ -1262,7 +1268,7 @@ footer {
 .modal-stack {
   position: relative;
   width: 100%;
-  padding: 40px 20px 20px; /* Top padding for close button */
+  padding: 52px 20px 20px; /* Top padding for close button and swipe hint */
   background: transparent;
   box-shadow: none;
   border: none;
@@ -1309,6 +1315,7 @@ footer {
   height: 32px;
   
   background: rgba(0, 0, 0, 0.3);
+  border: none;
   border-radius: 50%;
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
@@ -1361,4 +1368,147 @@ footer {
 @keyframes mh-nav-link-fade {
   from { opacity: 0; transform: translateX(50px); }
   to { opacity: 1; transform: translateX(0px); }
+}
+
+/* ==================================================
+   404 Page (hosted here so relative url(../img/...) resolves from /static/css/)
+   ================================================== */
+body.mh-404-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--main-bg-color);
+  background-color: var(--theme-color, #1c1c1e);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.mh-404-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 40px;
+  max-width: 420px;
+  width: 90%;
+
+  background: var(--card-bg-color);
+  border-radius: var(--modern-radius-lg);
+  border: var(--glass-border);
+  box-shadow: var(--modern-shadow);
+  backdrop-filter: blur(var(--card-filter));
+  -webkit-backdrop-filter: blur(var(--card-filter));
+
+  text-align: center;
+}
+
+.mh-404-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: url(../img/avatar.gif) center/cover no-repeat;
+  border: 3px solid var(--accent-color, #a0a0ff);
+  box-shadow: 0 0 20px rgba(160, 160, 255, 0.2);
+  animation: mh-404-float 3s ease-in-out infinite;
+}
+
+.mh-404-code {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mh-404-pulse 2s ease-in-out infinite alternate;
+}
+
+.mh-404-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-text-color);
+  margin: 0;
+}
+
+.mh-404-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--secondary-text-color);
+  margin: 0;
+}
+
+.mh-404-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 28px;
+
+  background: var(--accent-color, #a0a0ff);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--modern-radius-sm);
+  border: none;
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(160, 160, 255, 0.3);
+  transition: transform 0.3s var(--spring-bounce), box-shadow 0.3s ease;
+}
+
+.mh-404-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 16px rgba(160, 160, 255, 0.4);
+}
+
+.mh-404-btn:active {
+  transform: scale(0.97);
+}
+
+.mh-404-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+@keyframes mh-404-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes mh-404-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.04); }
+}
+
+@media (max-width: 800px) {
+  .mh-404-card {
+    padding: 36px 24px;
+    gap: 16px;
+  }
+  .mh-404-avatar {
+    width: 80px;
+    height: 80px;
+  }
+  .mh-404-code {
+    font-size: 56px;
+  }
+  .mh-404-title {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-404-avatar,
+  .mh-404-code {
+    animation: none;
+  }
+  .mh-404-btn {
+    transition: none;
+  }
 }

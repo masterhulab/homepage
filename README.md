@@ -8,17 +8,17 @@
 ![CSS](https://img.shields.io/badge/CSS-3-blue)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
 
-简洁优雅的静态个人主页模板，基于原生 HTML / CSS / JavaScript 构建。零依赖、零构建工具，开箱即用，专为开发者和设计师打造。
+基于原生 HTML / CSS / JavaScript 构建的静态个人主页模板，零依赖、零构建步骤，开箱即用。
 
 ---
 
 ## ✨ 特性
 
-- 🎨 **多主题支持** - 内置 7 套精美配色方案，支持一键切换与 LocalStorage 持久化
-- 📱 **全端响应式** - 完美适配桌面端、平板、手机，包含移动端专属交互
-- ⚡ **极致轻量** - 纯原生技术栈，无 Node.js/Webpack 依赖，核心代码体积极小
-- 🎭 **沉浸式体验** - 毛玻璃拟态 (Glassmorphism) 设计，配合流畅的 iOS 风格过渡动画
-- ⌨️ **动态交互** - 首页打字机效果、图片画廊弹窗（支持键盘方向键切换）、多层渐变加载动画
+- 🎨 **多主题支持** - 内置 7 套配色方案，支持一键切换与 LocalStorage 持久化
+- 📱 **响应式布局** - 适配桌面端、平板与手机，包含移动端专属导航与滑动交互
+- ⚡ **轻量静态** - 原生技术栈，无 Node.js / Webpack 构建依赖，资源体积小
+- 🎭 **毛玻璃风格** - 半透明拟态卡片与平滑过渡动画
+- ⌨️ **交互细节** - 首页打字机效果、赞赏二维码画廊弹窗（支持键盘方向键与触屏滑动）
 - ♿ **无障碍友好** - ARIA 标签、Focus Trap、键盘导航、`prefers-reduced-motion` 支持
 - 📊 **数据统计** - 集成自定义访问统计，实时展示站点热度
 - 🧩 **数据驱动** - 页面内容全部由 `static/js/config.js` 渲染，改配置即改页面，为未来接入后台管理预留了同一份数据契约
@@ -53,7 +53,8 @@ homepage/
 ├── scripts/
 │   ├── verify.py           # 零依赖校验器 (断链/结构/版本/外部阻塞资源)
 │   ├── release.py          # 版本号传播 (badge + ?v= + generator)
-│   └── render-test.js      # 渲染一致性自测 (DOM 契约/图标引用/启动顺序)
+│   ├── render-test.js      # 渲染一致性自测 (DOM 契约/图标引用/启动顺序)
+│   └── runtime-test.js     # 运行时行为测试 (主题/弹窗/打字机/XSS/运行时长)
 ├── .github/workflows/      # CI: push / PR 自动跑校验 + 渲染自测
 ├── .githooks/              # 可选 commit-msg 钩子 (强制提交格式)
 └── README.md               # 项目文档
@@ -234,10 +235,11 @@ var EXTERNALS = [
 
 - **提交规范**：commit message 用英文，格式 `<emoji> <type>(<scope>): <描述>`，
   如 `🐛 fix(a11y): ...`；type 用 `feat` / `fix` / `perf` / `docs` / `chore` 等。
-- **提交前校验**：`python scripts/verify.py`（检查断链、HTML 结构、CSS/JS 语法、版本一致性、外部阻塞资源）。
-- **渲染自测**：`node scripts/render-test.js`（核对 DOM 契约、图标引用、启动顺序）。
+- **提交前校验**：`python scripts/verify.py --strict`（检查断链、HTML 结构、CSS/JS 语法、版本一致性、外部阻塞资源）。
+- **渲染自测**：`node scripts/render-test.js`（核对 DOM 契约、图标引用、启动顺序、404 资源路径安全）。
+- **运行时测试**：`node scripts/runtime-test.js`（验证主题切换、弹窗交互、运行时长、无障碍与 XSS 防护）。
 - **发布**：`python scripts/release.py --bump patch` 一次同步版本号，勿手改 `?v=`。
-- **可选**：`git config core.hooksPath .githooks` 启用提交钩子，强制 message 格式。
+- **Git 钩子**：`git config core.hooksPath .githooks` 启用仓库钩子（`commit-msg` 校验提交格式，`pre-push` 在每次推送前自动运行全量校验与测试）。
 
 > 每次 push / PR 都会由 CI 自动跑上述两项检查（见 `.github/workflows/verify.yml`）。
 

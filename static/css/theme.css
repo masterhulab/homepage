@@ -268,6 +268,7 @@
 .theme-dark {
   --theme-color: #000000;
   --main-bg-color: #000000;
+  --gradient: linear-gradient(120deg, #d875ff, #ff5e4d 35%, #5ce1ff 70%);
   --primary-text-color: #ffffff;
   --accent-color: #0a84ff; /* System Dark Blue */
   --text-bg-color: rgba(255, 255, 255, 0.1);

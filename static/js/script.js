@@ -271,6 +271,8 @@
       iconBox.appendChild(el("img", {
         src: card.icon,
         alt: card.iconAlt || card.title,
+        width: "39",
+        height: "39",
         loading: "lazy",
         decoding: "async"
       }));
@@ -499,7 +501,7 @@
     if (UI.themeButton) {
       const name = THEME_CONFIG.names[safeIndex];
       const icon = THEME_CONFIG.icons[safeIndex] || "🎨";
-      UI.themeButton.textContent = icon + name;
+      UI.themeButton.textContent = icon + " " + name;
       UI.themeButton.setAttribute("aria-label", name);
     }
 
@@ -533,10 +535,20 @@
   /* Modal Logic */
   /* Track the element that triggered the modal for focus restoration */
   let modalTriggerElement = null;
+  let modalAnimTimer = null;
+  let modalFocusTimer = null;
+  let modalCloseTimer = null;
+
+  function clearModalTimers() {
+    clearTimeout(modalAnimTimer);
+    clearTimeout(modalFocusTimer);
+    clearTimeout(modalCloseTimer);
+  }
 
   function openModal(imgUrl) {
     if (!UI.modal) return;
 
+    clearModalTimers();
     modalTriggerElement = document.activeElement;
 
     // Update main image
@@ -555,21 +567,25 @@
     document.body.classList.add("modal-open");
 
     // Animation delay
-    setTimeout(() => {
-        if(UI.modalMain) UI.modalMain.classList.add("active");
+    modalAnimTimer = setTimeout(() => {
+      if (UI.modalMain) UI.modalMain.classList.add("active");
     }, 100);
 
     // Focus trap: focus the close button
     const closeBtn = UI.modal.querySelector(".modal-close");
-    if (closeBtn) setTimeout(() => closeBtn.focus(), 150);
+    if (closeBtn) {
+      modalFocusTimer = setTimeout(() => closeBtn.focus(), 150);
+    }
   }
 
   function closeModal() {
-    if (!UI.modal) return;
+    if (!UI.modal || !UI.modal.classList.contains("active")) return;
 
+    clearModalTimers();
     if (UI.modalMain) UI.modalMain.classList.remove("active");
 
-    setTimeout(() => {
+    // Wait for the 0.4s .mh-modal opacity transition before clearing the image src
+    modalCloseTimer = setTimeout(() => {
       UI.modal.classList.remove("active");
       UI.modal.setAttribute("aria-hidden", "true");
       // data:, instead of "" — an empty src re-requests the page URL
@@ -581,7 +597,7 @@
         modalTriggerElement.focus();
         modalTriggerElement = null;
       }
-    }, 200);
+    }, 400);
   }
 
   /**
@@ -613,7 +629,7 @@
 
     // Close on Escape
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && UI.modal.classList.contains("active")) {
         closeModal();
       }
     });
@@ -637,9 +653,9 @@
       // Tab focus trap
       if (e.key !== "Tab") return;
 
-      const focusable = UI.modal.querySelectorAll(
+      const focusable = Array.from(UI.modal.querySelectorAll(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
+      )).filter((node) => !node.disabled && node.getClientRects().length > 0);
       if (!focusable.length) return;
 
       const first = focusable[0];
@@ -663,6 +679,13 @@
       const items = Array.from(UI.modalStack.querySelectorAll(".stack-img"));
       const arrowLeft = UI.modalStack.querySelector(".modal-arrow-left");
       const arrowRight = UI.modalStack.querySelector(".modal-arrow-right");
+      const hint = UI.modalStack.querySelector(".modal-hint");
+
+      if (items.length <= 1) {
+        if (arrowLeft) arrowLeft.style.display = "none";
+        if (arrowRight) arrowRight.style.display = "none";
+        if (hint) hint.style.display = "none";
+      }
 
       if (items.length) {
         UI.modalStackItems = items;
@@ -788,7 +811,7 @@
     }
 
     UI.navLinks.addEventListener("click", (e) => {
-      if (e.target.closest("a, .nav-theme-toggle")) {
+      if (e.target.closest("a")) {
         closeNav();
       }
     });
@@ -800,6 +823,13 @@
         !e.target.closest(".nav-links")
       ) {
         closeNav();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && UI.navLinks.classList.contains("nav-active")) {
+        closeNav();
+        UI.navBurger.focus();
       }
     });
   }
@@ -817,6 +847,11 @@
     // The typewriter is aria-hidden, so mirror the motto as static text
     const mottoAlt = document.getElementById("hero-motto-alt");
     if (mottoAlt) mottoAlt.textContent = MOTTO_TEXTS[0];
+
+    if (prefersReducedMotion()) {
+      UI.heroMotto.textContent = MOTTO_TEXTS[0];
+      return;
+    }
 
     let mottoIndex = 0;
     let charIndex = 0;
@@ -901,15 +936,25 @@
       return;
     }
 
+    // Reveal cards already at or above the fold (e.g. after hash/direct scroll)
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    cards.forEach((card) => {
+      if (card.getBoundingClientRect().top < vh) {
+        card.classList.add("mh-in");
+      }
+    });
+
     const observer = new IntersectionObserver((entries) => {
+      const viewH = window.innerHeight || document.documentElement.clientHeight;
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < viewH) {
           entry.target.classList.add("mh-in");
-          observer.unobserve(entry.target);
         }
         const icon = entry.target.querySelector("img");
         if (icon) {
           icon.style.animationPlayState = entry.isIntersecting ? "running" : "paused";
+        } else if (entry.target.classList.contains("mh-in")) {
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });

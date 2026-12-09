@@ -20,7 +20,10 @@ jobs:
           node-version: "22"
 
       - name: Run verifier
-        run: python scripts/verify.py
+        run: python scripts/verify.py --strict
 
       - name: Run render consistency check
         run: node scripts/render-test.js
+
+      - name: Run runtime behavior check
+        run: node scripts/runtime-test.js

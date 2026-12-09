@@ -1,0 +1,16 @@
+#!/bin/sh
+# Run strict verification and render checks before every push.
+# Enable once per clone: git config core.hooksPath .githooks
+
+set -e
+
+echo "pre-push: running verify.py --strict..."
+python scripts/verify.py --strict
+
+echo "pre-push: running render-test.js..."
+node scripts/render-test.js
+
+echo "pre-push: running runtime-test.js..."
+node scripts/runtime-test.js
+
+echo "pre-push: all checks passed."

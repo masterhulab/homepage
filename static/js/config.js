@@ -94,7 +94,7 @@ var SITE_CONFIG = {
       title: "site",
       cards: [
         {
-          title: "📖博客",
+          title: "📖 博客",
           desc: ["📝记录&分享", "The Joy of Sharing"],
           icon: "./static/svg/blog.svg",
           iconAlt: "Blog Icon",

@@ -105,5 +105,16 @@ if (renderPos < 0 || cachePos < 0 || renderPos > cachePos) {
   ok("bootstrap ordering: renderConfig precedes cacheUI");
 }
 
+// 8. 404.html contract: must use .mh-404-page class in external CSS and never
+//    inline var(--main-bg-color) (which resolves ../img/ against / instead of /static/css/)
+const html404 = fs.readFileSync(path.join(root, "404.html"), "utf8");
+if (!html404.includes('class="mh-404-page"')) {
+  fail("404.html must use class=\"mh-404-page\" so background resolves from /static/css/");
+} else if (/<style[\s>][\s\S]*var\(--main-bg-color\)/.test(html404)) {
+  fail("404.html must not inline var(--main-bg-color) in <style>");
+} else {
+  ok("404.html relative asset & class contract checked");
+}
+
 console.log(failures ? `\n${failures} FAILURE(S)` : "\nALL RENDER CHECKS PASSED");
 process.exit(failures ? 1 : 0);

@@ -72,7 +72,7 @@
     padding: 8px;
     margin-top: 12px;
     
-    background: var(--card-bg-color);
+    background: var(--modal-main-bg, rgba(18, 18, 18, 0.96));
     border: var(--glass-border);
     border-radius: 14px; /* Context Menu Radius */
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
@@ -233,7 +233,7 @@
   /* Disable hover effects on mobile */
   .mh-site-card:hover .mh-site-content h3,
   .mh-project-card:hover .mh-project-content h3 {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .mh-site-card:hover,
@@ -310,10 +310,11 @@
   .modal-stack {
     display: block;
     gap: 16px;
-    padding: 40px 20px 20px;
+    padding: 52px 20px 20px;
   }
 
   .modal-hint {
     display: block;
+    top: 14px;
   }
 }
